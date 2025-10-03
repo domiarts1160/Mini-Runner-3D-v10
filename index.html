@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Mini Runner 3D</title>
+  <meta name="theme-color" content="#101216">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    html, body { margin:0; padding:0; background:#0b0e12; color:#eaf1ff; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; height:100%; overflow:hidden; }
+    #wrap { position:fixed; inset:0; }
+    canvas { display:block; width:100%; height:100%; outline:none; touch-action: manipulation; }
+    .hud { position: fixed; top: 10px; left: 12px; right:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; pointer-events:none; flex-wrap:wrap; }
+    .pill { background: rgba(20,24,32,.6); padding: 8px 12px; border:1px solid rgba(255,255,255,.08); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events:auto; display:flex; gap:10px; align-items:center; }
+    .btn { pointer-events:auto; cursor:pointer; user-select:none; }
+    .center { position: fixed; inset:0; display:grid; place-items:center; text-align:center; padding:20px; }
+    .dim { opacity:.85; }
+    .footer { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display:flex; gap:10px; }
+    .footer .btn { background: rgba(20,24,32,.7); padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .modalWrap { position:fixed; inset:0; display:none; place-items:center; background: rgba(0,0,0,.35); }
+    .modal { background: linear-gradient(180deg, #181b24, #11131a); color:#eef3ff; border-radius: 16px; padding: 16px; width: min(92vw, 420px); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+    .modal header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .skins { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+    .skin { border-radius:12px; padding:10px; border:1px solid rgba(255,255,255,.1); display:flex; gap:8px; align-items:center; justify-content:space-between; }
+    .buyBtn { padding:6px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.1); background:#1f2532; color:#eaf1ff; }
+    .small { font-size: 12px; opacity:.8; }
+    .badges { display:inline-flex; gap:8px; align-items:center; }
+    .badge { background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); padding:4px 8px; border-radius:999px; font-size:12px; }
+    .startBtn { display:inline-block; margin-top:12px; padding:10px 14px; border-radius:12px; background: rgba(20,24,32,.7); border:1px solid rgba(255,255,255,.15); }
+  </style>
+</head>
+<body>
+<div id="wrap"></div>
+
+<div class="hud">
+  <div class="pill"><span id="score">Score: 0</span> <span id="best">Best: 0</span> <span id="coins">Münzen: 0</span></div>
+  <div class="pill">
+    <label style="display:inline-flex; gap:6px; align-items:center;"><input id="musicToggle" type="checkbox"> Musik</label>
+    <label style="display:inline-flex; gap:6px; align-items:center;"><input id="sfxToggle" type="checkbox" checked> SFX</label>
+    <div id="btnShop" class="btn">🛍 Shop</div>
+    <div id="btnPause" class="btn">⏸ Pause</div>
+  </div>
+  <div class="pill">
+    <span class="badges">
+      <span id="missionBadge" class="badge">Mission: 0/0</span>
+      <span id="magnetBadge" class="badge" style="display:none">Magnet 0s</span>
+      <span id="shieldBadge" class="badge" style="display:none">Schild aktiv</span>
+    </span>
+  </div>
+</div>
+
+<div id="center" class="center">
+  <div>
+    <h1 style="margin:.2em 0">Mini Runner 3D</h1>
+    <p class="dim">Tippe ▶︎ Start • Wischen/← → = Spur wechseln • Doppelsprung</p>
+    <p class="dim">Auto Day/Night • Echte Hindernisse • Dummy-Charakter (Capsule)</p>
+    <div><button id="tapStart" class="startBtn">▶︎ Start</button></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div id="btnRestart" class="btn" style="display:none">Nochmal spielen</div>
+  <div id="btnHow" class="btn">Hilfe</div>
+</div>
+
+<div class="modalWrap" id="modalWrap">
+  <div class="modal">
+    <header><strong>Shop</strong><button id="closeShop" class="buyBtn">Schließen</button></header>
+    <div class="small" id="walletInfo">Deine Münzen: 0</div>
+    <div class="skins" id="skins"></div>
+    <p class="small">Skins wirken auf den Dummy-Charakter.</p>
+  </div>
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
